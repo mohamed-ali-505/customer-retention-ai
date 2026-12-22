@@ -1,0 +1,50 @@
+{
+  "rules": [
+    {
+      "rule": "raw rows",
+      "removed": 0,
+      "rows_left": 1067371,
+      "why": "As published by UCI"
+    },
+    {
+      "rule": "exact duplicates",
+      "removed": 34335,
+      "rows_left": 1033036,
+      "why": "Identical in every column. Most come from 1-9 Dec 2010, which is in both yearly sheets"
+    },
+    {
+      "rule": "missing customer ID",
+      "removed": 235151,
+      "rows_left": 797885,
+      "why": "Cannot be linked to a customer, so cannot be used for retention"
+    },
+    {
+      "rule": "non-product codes",
+      "removed": 3660,
+      "rows_left": 794225,
+      "why": "Postage, fees, manual adjustments, vouchers and test items are not purchases"
+    },
+    {
+      "rule": "zero or negative price",
+      "removed": 60,
+      "rows_left": 794165,
+      "why": "Free items and corrections, not sales"
+    },
+    {
+      "rule": "cancellations and returns",
+      "removed": 17586,
+      "rows_left": 776579,
+      "why": "Moved to the returns table, not deleted"
+    }
+  ],
+  "sales_rows": 776579,
+  "return_rows": 17586,
+  "customers": 5852,
+  "sales_lines_fully_cancelled_later": 6029,
+  "sales_amount": 17068582.72,
+  "amount_fully_cancelled_later": 582489.88,
+  "returns_amount": -709953.43,
+  "first_sale": "2009-12-01 07:45:00",
+  "last_sale": "2011-12-09 12:50:00",
+  "incomplete_month": "2011-12 stops on 9 Dec: kept in the data, excluded from monthly trends"
+}

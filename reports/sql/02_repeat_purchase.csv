@@ -1,0 +1,5 @@
+order_group,customers,pct_customers,revenue,pct_revenue
+1 order,1614,27.6,553755.03,3.4
+2-4 orders,2093,35.8,1930130.14,11.7
+5-9 orders,1175,20.1,2821440.1,17.1
+10+ orders,957,16.4,11180767.57,67.8

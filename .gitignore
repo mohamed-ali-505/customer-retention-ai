@@ -1,0 +1,20 @@
+# Private files
+.env
+STUDY_GUIDE.md
+CV_NOTES*
+cv_notes*
+.claude/
+
+# Data, trained models and weekly outputs (rebuilt by the pipeline)
+data/
+models/
+outputs/
+
+# Python and OS noise
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+.DS_Store
