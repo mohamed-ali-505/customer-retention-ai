@@ -1,0 +1,113 @@
+{
+  "cutoff": "2011-09-10",
+  "customers": 5248,
+  "chosen_model": "Logistic Regression",
+  "purchase": {
+    "Logistic Regression": {
+      "roc_auc": 0.8053,
+      "pr_auc": 0.7823,
+      "precision": 0.8318,
+      "recall": 0.4396,
+      "brier": 0.189,
+      "mean_predicted": 0.3258,
+      "actual_rate": 0.4352
+    },
+    "Recency rule": {
+      "roc_auc": 0.7622,
+      "pr_auc": 0.6853,
+      "precision": 0.7514,
+      "recall": 0.2885,
+      "brier": 0.2163,
+      "mean_predicted": 0.3256,
+      "actual_rate": 0.4352
+    }
+  },
+  "roc_auc_gain_95ci": [
+    0.035,
+    0.0499
+  ],
+  "calibration": [
+    {
+      "predicted": 0.0459,
+      "actual": 0.0914
+    },
+    {
+      "predicted": 0.0766,
+      "actual": 0.1371
+    },
+    {
+      "predicted": 0.1403,
+      "actual": 0.2438
+    },
+    {
+      "predicted": 0.1721,
+      "actual": 0.2786
+    },
+    {
+      "predicted": 0.2226,
+      "actual": 0.3181
+    },
+    {
+      "predicted": 0.2853,
+      "actual": 0.4057
+    },
+    {
+      "predicted": 0.3638,
+      "actual": 0.5401
+    },
+    {
+      "predicted": 0.4748,
+      "actual": 0.64
+    },
+    {
+      "predicted": 0.6302,
+      "actual": 0.7676
+    },
+    {
+      "predicted": 0.8466,
+      "actual": 0.9295
+    }
+  ],
+  "value": {
+    "Model": {
+      "mae": 394.0808,
+      "mae_without_top_1pct": 275.8229,
+      "rmse": 2428.7633,
+      "predicted_total_vs_actual": 0.5846
+    },
+    "Average of all customers": {
+      "mae": 642.5625,
+      "mae_without_top_1pct": 457.1736,
+      "rmse": 3175.3846,
+      "predicted_total_vs_actual": 0.7808
+    },
+    "Customer's own past average": {
+      "mae": 411.3052,
+      "mae_without_top_1pct": 313.9323,
+      "rmse": 1877.5054,
+      "predicted_total_vs_actual": 0.9101
+    }
+  },
+  "top_1pct_buyers_share_of_revenue": 0.3696,
+  "revenue_in_top_20pct": {
+    "Expected spend (model)": 0.7259,
+    "Past-year spend": 0.7274,
+    "Recency rule": 0.5971,
+    "Random choice (average)": 0.1999,
+    "Best possible (perfect knowledge)": 0.8684
+  },
+  "coverage_gain_vs_recency_95ci": [
+    0.0709,
+    0.1795
+  ],
+  "coverage_gain_vs_past_spend_95ci": [
+    -0.0085,
+    0.0049
+  ],
+  "contact_list": {
+    "size": 50,
+    "bought_in_90_days": 0.46,
+    "average_predicted_chance": 0.3915,
+    "share_of_real_revenue": 0.0425
+  }
+}
