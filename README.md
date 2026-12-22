@@ -4,11 +4,15 @@ Predicts which customers will buy again in the next 90 days, estimates how much 
 
 Built on real transactions from a UK online gift store (UCI Online Retail II, December 2009 to December 2011).
 
-![Priority list](docs/screenshots/priority.png)
+In short: on a final test the model had not seen, contacting the top 20% of customers would have reached 72.6% of the real revenue of the next 90 days, against 59.7% for a simple "bought recently" rule. A simple ranking by last year's spend did equally well (72.7%). The model's added value is the purchase probability and the reasons for each customer.
+
+![Priority list with the weekly summary](docs/screenshots/priority.png)
+
+![Overview page](docs/screenshots/overview.png)
 
 ## Main results
 
-All results are for the final test: 5,248 customers, scored on 10 September 2011 and compared with what they really bought in the next 90 days. The model was chosen and saved before this test was run.
+All results are for the final test: 5,248 customers, scored as of 10 September 2011 and compared with what they really bought in the next 90 days. The model was chosen and saved before this test was run.
 
 **Who will buy again**
 
@@ -32,8 +36,9 @@ All results are for the final test: 5,248 customers, scored on 10 September 2011
 **What this means**
 
 - The model is clearly better than the recency rule. The ROC-AUC gain is 0.035 to 0.050 and the revenue gain is 7 to 18 percentage points (95% intervals).
-- For revenue alone, **sorting customers by what they spent last year works as well as the model**. The difference is between -0.9 and +0.5 points, so it is noise. If the only goal is a list of the biggest future buyers, no model is needed.
-- What the model adds is a chance of buying for each customer. That is what separates a valuable customer who will come back anyway from one who may not, and it gives the reasons.
+- **Ranking by last year's spend covers 72.7% of revenue, about the same as the model's 72.6%.** The difference is between -0.9 and +0.5 points, so it is noise. If the only goal is a list of the biggest future buyers, no model is needed.
+- **The model adds the purchase probability and the reasons.** That is what separates a valuable customer who will probably come back anyway from one who may not.
+- **The model underestimates autumn.** It predicted that 32.6% of customers would buy and 43.5% did. Its total expected spend was 58% of the real total. Use it to rank customers, not to forecast sales. See [Limitations](#limitations).
 
 ## How it works
 
@@ -122,7 +127,7 @@ Risk is not used to choose the group. On the validation cutoff, a top 20% chosen
 
 For each customer the app answers: "if this customer were typical in this one aspect, how would the chance change?" Features that depend on each other move together, because an impossible customer gives a misleading reason.
 
-![Customer lookup](docs/screenshots/customer.png)
+![Customer lookup page with the reasons](docs/screenshots/customer.png)
 
 ### 7. Weekly summary
 
@@ -213,6 +218,6 @@ The tests and GitHub Actions use a small fake dataset, with no download and no k
 | `reports/` | Saved results behind every number above |
 | `tests/` | Tests, on fake data |
 
-## Data credit
+## Data source and license
 
 Chen, D. (2012). *Online Retail II* [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5CG6D. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The data was cleaned as described above and is not included in this repository.
