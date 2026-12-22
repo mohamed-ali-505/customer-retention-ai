@@ -1,0 +1,56 @@
+{
+  "median_gap_days": 32.0,
+  "pct_gaps_within_90_days": 80.5,
+  "month_1_retention_pct": 20.6,
+  "segments_as_of": "2011-12-10",
+  "segments": {
+    "Champions": {
+      "customers": 931,
+      "total_spend": 11170645.8,
+      "median_recency": 16.0,
+      "median_orders": 14.0,
+      "pct_customers": 15.9,
+      "pct_spend": 67.8
+    },
+    "Active repeat": {
+      "customers": 1583,
+      "total_spend": 2066072.0,
+      "median_recency": 26.0,
+      "median_orders": 4.0,
+      "pct_customers": 27.1,
+      "pct_spend": 12.5
+    },
+    "New": {
+      "customers": 362,
+      "total_spend": 136002.3,
+      "median_recency": 44.0,
+      "median_orders": 1.0,
+      "pct_customers": 6.2,
+      "pct_spend": 0.8
+    },
+    "Slipping": {
+      "customers": 477,
+      "total_spend": 955219.8,
+      "median_recency": 130.0,
+      "median_orders": 4.0,
+      "pct_customers": 8.2,
+      "pct_spend": 5.8
+    },
+    "Lapsed repeat": {
+      "customers": 1234,
+      "total_spend": 1740400.3,
+      "median_recency": 379.0,
+      "median_orders": 3.0,
+      "pct_customers": 21.1,
+      "pct_spend": 10.6
+    },
+    "Lapsed one-time": {
+      "customers": 1252,
+      "total_spend": 417752.7,
+      "median_recency": 429.5,
+      "median_orders": 1.0,
+      "pct_customers": 21.4,
+      "pct_spend": 2.5
+    }
+  }
+}
