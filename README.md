@@ -155,7 +155,7 @@ A week is claimed in a database before it is sent, and only the first claim succ
 
 ## Run it
 
-Needs Python 3.12 to 3.14 and about 100 MB for the data.
+Needs Python 3.12 to 3.14 and about 160 MB for the data.
 
 ```bash
 ./setup.sh
