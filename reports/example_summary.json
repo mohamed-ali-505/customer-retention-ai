@@ -1,0 +1,69 @@
+{
+  "week": "2011-W49",
+  "facts_sent_to_the_model": {
+    "date": "2011-12-10",
+    "period": "next 90 days",
+    "all_customers": "5,839",
+    "priority_group_customers": "1,167",
+    "priority_group_share_of_estimated_spend": "77%",
+    "customers_to_call_this_week": "50",
+    "high_risk_customers_to_call": "24",
+    "estimated_spend_at_risk_on_list": "GBP 62,137",
+    "segments_on_list": {
+      "Champions": {
+        "customers_to_call": "17",
+        "average_chance_of_buying": "73%",
+        "estimated_spend_at_risk": "GBP 21,418"
+      },
+      "New": {
+        "customers_to_call": "9",
+        "average_chance_of_buying": "39%",
+        "estimated_spend_at_risk": "GBP 10,408"
+      },
+      "Lapsed one-time": {
+        "customers_to_call": "8",
+        "average_chance_of_buying": "29%",
+        "estimated_spend_at_risk": "GBP 10,546"
+      },
+      "Active repeat": {
+        "customers_to_call": "7",
+        "average_chance_of_buying": "48%",
+        "estimated_spend_at_risk": "GBP 8,523"
+      },
+      "Slipping": {
+        "customers_to_call": "5",
+        "average_chance_of_buying": "33%",
+        "estimated_spend_at_risk": "GBP 5,194"
+      },
+      "Lapsed repeat": {
+        "customers_to_call": "4",
+        "average_chance_of_buying": "30%",
+        "estimated_spend_at_risk": "GBP 6,048"
+      }
+    }
+  },
+  "summaries": [
+    {
+      "language": "en",
+      "created_at": "2026-12-22T07:11:56+00:00",
+      "source": "model",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "seconds": 0.54,
+      "switch_reason": "gemini: HTTP 503",
+      "note": null,
+      "text": "We have 5,839 customers in total and 1,167 in the priority group, which represents 77% of the estimated spend. This week we need to call 50 customers, including 24 high‑risk customers, and the overall estimated spend at risk on the list is GBP 62,137. Call the Champions segment first because its estimated spend at risk is GBP 21,418, the highest among the segments. All spend figures are estimates and contacting customers does not guarantee sales."
+    },
+    {
+      "language": "ar",
+      "created_at": "2026-12-22T07:12:04+00:00",
+      "source": "model",
+      "provider": "gemini",
+      "model": "gemini-helium",
+      "seconds": 14.1,
+      "switch_reason": null,
+      "note": null,
+      "text": "ده ملخص الأسبوع بتاريخ 2011-12-10 للفترة اللي جاية next 90 days، وفيه 50 عميل محتاجين نكلمهم الأسبوع ده، منهم 24 عميل في خطر عالي، وإجمالي المصروف التقديري المعرض للخطر في القائمة دي هو GBP 62,137. الأفضل نبدأ نكلم عملاء Champions الأول، لأنهم 17 عميل ومتوسط فرصة شراهم 73% والمصروف التقديري المعرض للخطر عندهم GBP 21,418. بعدهم ممكن نركز على Active repeat وعددهم 7 عملاء بمتوسط فرصة شراء 48% ومصروف تقديري معرض للخطر GBP 8,523، وكمان عملاء New وعددهم 9 بمصروف تقديري GBP 10,408. خلي بالكم إن كل أرقام المصروف دي مجرد تقديرات، والتواصل مع العملاء مش بيضمن إنهم هيشتروا."
+    }
+  ]
+}
