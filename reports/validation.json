@@ -1,0 +1,88 @@
+{
+  "train_cutoffs": [
+    "2010-06-17",
+    "2010-09-15",
+    "2010-12-14",
+    "2011-03-14"
+  ],
+  "validation_cutoff": "2011-06-12",
+  "train_rows": 15067,
+  "validation_customers": 4943,
+  "purchase_models": {
+    "Recency rule": {
+      "roc_auc": 0.7757,
+      "pr_auc": 0.5804,
+      "precision": 0.6398,
+      "recall": 0.3726,
+      "brier": 0.1806,
+      "mean_predicted": 0.3529,
+      "actual_rate": 0.3231,
+      "revenue_in_top_20pct": 0.6566
+    },
+    "Logistic Regression": {
+      "roc_auc": 0.8146,
+      "pr_auc": 0.7222,
+      "precision": 0.7201,
+      "recall": 0.5348,
+      "brier": 0.1545,
+      "mean_predicted": 0.3458,
+      "actual_rate": 0.3231,
+      "revenue_in_top_20pct": 0.7656
+    },
+    "Random Forest": {
+      "roc_auc": 0.8174,
+      "pr_auc": 0.7284,
+      "precision": 0.7308,
+      "recall": 0.5185,
+      "brier": 0.1524,
+      "mean_predicted": 0.3444,
+      "actual_rate": 0.3231,
+      "revenue_in_top_20pct": 0.7766
+    },
+    "Gradient Boosting": {
+      "roc_auc": 0.8141,
+      "pr_auc": 0.7209,
+      "precision": 0.7411,
+      "recall": 0.4947,
+      "brier": 0.1539,
+      "mean_predicted": 0.3384,
+      "actual_rate": 0.3231,
+      "revenue_in_top_20pct": 0.7719
+    }
+  },
+  "chosen_model": "Logistic Regression",
+  "choice_rule": "Simplest model within 0.01 PR-AUC of the best",
+  "value_models": {
+    "Model, large buyers capped": {
+      "mae": 293.5216,
+      "mae_without_top_1pct": 204.5978,
+      "rmse": 1579.8597,
+      "predicted_total_vs_actual": 0.7953
+    },
+    "Model, not capped": {
+      "mae": 279.7808,
+      "mae_without_top_1pct": 206.1697,
+      "rmse": 1262.5609,
+      "predicted_total_vs_actual": 0.893
+    },
+    "Average of all customers": {
+      "mae": 554.312,
+      "mae_without_top_1pct": 429.896,
+      "rmse": 1969.2548,
+      "predicted_total_vs_actual": 1.2941
+    },
+    "Customer's own past average": {
+      "mae": 361.4967,
+      "mae_without_top_1pct": 310.7353,
+      "rmse": 1067.1768,
+      "predicted_total_vs_actual": 1.5359
+    }
+  },
+  "value_cap_used": false,
+  "revenue_in_top_20pct": {
+    "Expected spend (chance x spend if buys)": 0.7871,
+    "Risk x spend if buys": 0.2733,
+    "Past-year spend": 0.7879,
+    "Recency rule": 0.6566
+  }
+}
