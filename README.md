@@ -43,7 +43,7 @@ All results are for the final test: 5,248 customers, scored as of 10 September 2
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TD
     A[UCI Excel file] --> B[Cleaning rules<br>with a log]
     B --> C[(SQLite)]
     C --> D[SQL queries<br>and notebook]
