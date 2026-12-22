@@ -1,0 +1,43 @@
+# Run ./setup.sh first: it creates data/, models/ and outputs/, which are mounted below.
+# Ports are open on this computer only, because the API has no login.
+x-project: &project
+  build: .
+  image: customer-retention-ai
+  env_file:
+    - path: .env
+      required: false
+  volumes:
+    - ./data:/project/data
+    - ./models:/project/models
+    - ./outputs:/project/outputs
+
+services:
+  api:
+    <<: *project
+    ports: ["127.0.0.1:8000:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+
+  app:
+    <<: *project
+    command: streamlit run app/streamlit_app.py --server.address 0.0.0.0 --server.headless true
+    ports: ["127.0.0.1:8501:8501"]
+
+  n8n:
+    image: n8nio/n8n:2.8.4
+    depends_on:
+      api:
+        condition: service_healthy
+    ports: ["127.0.0.1:5678:5678"]
+    environment:
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      GENERIC_TIMEZONE: ${TIMEZONE:-Africa/Cairo}
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - ./n8n:/workflows:ro
+
+volumes:
+  n8n_data:

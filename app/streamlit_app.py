@@ -1,4 +1,5 @@
 """Streamlit app. Run: streamlit run app/streamlit_app.py"""
+import html
 import json
 import sys
 from pathlib import Path
@@ -22,9 +23,9 @@ LIST_COLUMNS = {
     "segment": "Segment",
     "risk_level": "Risk of not buying",
     "buy_probability": st.column_config.NumberColumn("Chance of buying", format="percent"),
-    "spend_if_buys": st.column_config.NumberColumn("Spend if they buy", format="£%d"),
-    "expected_spend": st.column_config.NumberColumn("Expected spend", format="£%d"),
-    "spend_at_risk": st.column_config.NumberColumn("Spend at risk", format="£%d"),
+    "spend_if_buys": st.column_config.NumberColumn("Spend if they buy (GBP)", format="localized"),
+    "expected_spend": st.column_config.NumberColumn("Expected spend (GBP)", format="localized"),
+    "spend_at_risk": st.column_config.NumberColumn("Spend at risk (GBP)", format="localized"),
     "days_since_last_order": st.column_config.NumberColumn("Days since last order"),
     "reasons": st.column_config.TextColumn("Main reasons", width="large"),
 }
@@ -63,7 +64,7 @@ def overview_page(as_of: pd.Timestamp) -> None:
         coverage = pd.Series(test["revenue_in_top_20pct"], name="share").rename_axis("ranking").reset_index()
         bars = alt.Chart(coverage).encode(
             y=alt.Y("ranking:N", sort="-x", title=None, axis=alt.Axis(labelLimit=260)),
-            x=alt.X("share:Q", title="Share of real revenue", axis=alt.Axis(format=".0%")),
+            x=alt.X("share:Q", title="Share of real revenue", axis=alt.Axis(format=".0%", tickCount=5)),
         )
         st.altair_chart(
             bars.mark_bar(color=BLUE) + bars.mark_text(align="left", dx=4).encode(
@@ -82,7 +83,7 @@ def segments_page(as_of: pd.Timestamp) -> None:
         alt.Chart(long).mark_bar().encode(
             y=alt.Y("segment:N", sort=list(table["segment"]), title=None),
             yOffset="Share of:N",
-            x=alt.X("share:Q", title=None, axis=alt.Axis(format=".0%")),
+            x=alt.X("share:Q", title=None, axis=alt.Axis(format=".0%", tickCount=5)),
             color=alt.Color("Share of:N", scale=alt.Scale(range=[BLUE, "#f47230"]),
                             legend=alt.Legend(orient="top")),
             tooltip=["segment", "Share of", alt.Tooltip("share:Q", format=".1%")],
@@ -92,9 +93,9 @@ def segments_page(as_of: pd.Timestamp) -> None:
     st.dataframe(table, hide_index=True, width="stretch", column_config={
         "segment": "Segment",
         "customers": "Customers",
-        "past_year_spend": st.column_config.NumberColumn("Spend in the past year", format="£%d"),
+        "past_year_spend": st.column_config.NumberColumn("Spend in the past year (GBP)", format="localized"),
         "buy_probability": st.column_config.NumberColumn("Average chance of buying", format="percent"),
-        "expected_spend": st.column_config.NumberColumn("Expected spend", format="£%d"),
+        "expected_spend": st.column_config.NumberColumn("Expected spend (GBP)", format="localized"),
         "in_priority_group": "In the top 20%",
         "rule": st.column_config.TextColumn("Rule", width="large"),
     })
@@ -110,7 +111,8 @@ def customer_page(as_of: pd.Timestamp) -> None:
         st.warning(f"No purchase by customer {customer_id} before {as_of.date()}. "
                    f"IDs run from {ids.min()} to {ids.max()}.")
         return
-    st.write(f"{c['segment']} customer from {c['country']}. {c['orders']} orders, "
+    orders = "1 order" if c["orders"] == 1 else f"{c['orders']} orders"
+    st.write(f"{c['segment']} customer from {c['country']}. {orders}, "
              f"£{c['total_spend']:,.0f} in total. Last order {c['days_since_last_order']} days ago.")
     a, b, d, e = st.columns(4)
     a.metric("Chance of buying in 90 days", f"{c['buy_probability']:.0%}")
@@ -156,7 +158,8 @@ def priority_page(as_of: pd.Timestamp) -> None:
         text = template(weekly_facts(service.scored(as_of), rows, as_of), code)
         written_by = "Fixed template. The weekly run for this week has not been made yet."
     with st.container(border=True):
-        st.markdown(text, text_alignment="right" if code == "ar" else "left")
+        # Escaped because the text may come from a model. The direction keeps mixed Arabic readable.
+        st.html(f'<div dir="{"rtl" if code == "ar" else "ltr"}">{html.escape(text)}</div>')
     st.caption(f"Week {week}. Send status: {weekly.status(week)}. {written_by}")
 
     all_levels = ["High", "Medium", "Low"]

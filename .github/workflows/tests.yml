@@ -1,0 +1,32 @@
+name: tests
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:  # a small fake dataset, no download and no key
+      DATA_DIR: /tmp/sample/data
+      MODELS_DIR: /tmp/sample/models
+      OUTPUTS_DIR: /tmp/sample/outputs
+      REPORTS_DIR: /tmp/sample/reports
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check .
+      - run: pytest
+      - name: Full pipeline on the fake sample
+        run: |
+          python -m retention.sample
+          python -m retention.queries
+          python -m retention.train
+          python -m retention.final_test
+          python -m retention.weekly

@@ -1,0 +1,11 @@
+.git
+.venv
+.env
+.claude
+data
+models
+outputs
+STUDY_GUIDE.md
+CV_NOTES*
+cv_notes*
+**/__pycache__

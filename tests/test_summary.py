@@ -35,7 +35,7 @@ def test_unsupported_numbers_are_found(text, wrong):
 @pytest.fixture
 def facts():
     return {
-        "date": "2011-12-10", "period": "next 90 days", "customers_to_call_this_week": "50",
+        "date": "2011-12-10", "period": "90 days", "customers_to_call_this_week": "50",
         "high_risk_customers_to_call": "24", "estimated_spend_at_risk_on_list": "GBP 62,137",
         "segments_on_list": {"Champions": {"customers_to_call": "17"}},
     }

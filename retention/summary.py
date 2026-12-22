@@ -37,7 +37,7 @@ def weekly_facts(scored: pd.DataFrame, contacts: pd.DataFrame, as_of: pd.Timesta
     }
     return {
         "date": str(as_of.date()),
-        "period": "next 90 days",
+        "period": "90 days",
         "all_customers": f"{len(scored):,}",
         "priority_group_customers": f"{len(group):,}",
         "priority_group_share_of_estimated_spend": f"{share:.0%}",
@@ -94,14 +94,14 @@ def template(facts: dict, language: str) -> str:
             f"منهم {facts['high_risk_customers_to_call']} خطر إنهم ما يشتروش عالي. "
             f"الإنفاق التقديري المعرّض للخطر في القايمة {facts['estimated_spend_at_risk_on_list']}. "
             f"أكبر مجموعة هي {segment} وعددها {count}. "
-            f"ابدأوا من أول القايمة، والأرقام دي تقديرات للـ 90 يوم الجايين."
+            f"ابدأوا من أول القايمة، والأرقام دي تقديرات للـ {facts['period'].split()[0]} يوم الجايين."
         )
     return (
         f"The list for {facts['date']} has {facts['customers_to_call_this_week']} customers to call, "
         f"and {facts['high_risk_customers_to_call']} of them have a high risk of not buying. "
         f"The estimated spend at risk on the list is {facts['estimated_spend_at_risk_on_list']}. "
         f"The largest group is {segment}, with {count} customers. "
-        f"Start from the top of the list. Spend figures are estimates for the {facts['period']}."
+        f"Start from the top of the list. Spend figures are estimates for the next {facts['period']}."
     )
 
 
